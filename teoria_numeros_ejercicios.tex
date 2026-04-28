@@ -1,0 +1,415 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{geometry}
+\geometry{margin=2.5cm}
+
+\newtheorem{ejercicio}{Ejercicio}
+\newtheorem*{solucion}{Solución}
+
+\title{\textbf{Soluciones a Ejercicios Seleccionados}\\
+\large Teoría de Números para Principiantes\\
+\normalsize Jiménez, Gordillo, Rubiano — Universidad Nacional de Colombia}
+\author{Manuel Arias}
+\date{}
+
+\begin{document}
+\maketitle
+\tableofcontents
+\newpage
+
+%============================================================
+\section{Ejercicios 1.1 (Página 6) — Axiomas de Peano}
+%============================================================
+
+\begin{ejercicio}
+Demostrar que todo número natural diferente de cero es de la forma $n^+$
+para algún $n \in \mathbb{N}$.
+\end{ejercicio}
+\begin{solucion}
+Sea $S = \{m \in \mathbb{N} \mid m = 0 \text{ o } m = n^+ \text{ para algún } n \in \mathbb{N}\}$.
+
+\begin{enumerate}
+  \item $0 \in S$ por definición.
+  \item Supongamos $m \in S$. Entonces $m^+ \in \mathbb{N}$ y $m^+ = m^+$, es decir, $m^+$ es el sucesor de $m$, luego $m^+ \in S$.
+\end{enumerate}
+
+Por el axioma A-5 (PIM), $S = \mathbb{N}$. En particular, si $m \neq 0$ entonces $m = n^+$ para algún $n \in \mathbb{N}$.
+\end{solucion}
+
+\begin{ejercicio}
+Demostrar que para todo $n \in \mathbb{N}$, $n^+ = n + 0^+$.
+\end{ejercicio}
+\begin{solucion}
+Por definición de la adición tenemos $n + 0^+ = (n + 0)^+$. Como $n + 0 = n$ (definición de adición), se sigue que
+\[
+  n + 0^+ = n^+. \qquad \square
+\]
+\end{solucion}
+
+\begin{ejercicio}
+Si $m$ y $n$ son números naturales tales que $m + n = 0$, probar que $m = 0$ y $n = 0$.
+\end{ejercicio}
+\begin{solucion}
+Supongamos que $m + n = 0$. Si $n \neq 0$, por el Ejercicio 1 existe $k \in \mathbb{N}$ tal que $n = k^+$. Entonces
+\[
+  m + n = m + k^+ = (m + k)^+.
+\]
+Pero $(m+k)^+ \neq 0$ por el axioma A-3, contradicción. Por lo tanto $n = 0$. Análogamente $m = 0$.
+\end{solucion}
+
+\begin{ejercicio}
+Demostrar que si $m, n \in \mathbb{N}$ entonces $m + n \in \mathbb{N}$ y $mn \in \mathbb{N}$.
+\end{ejercicio}
+\begin{solucion}
+Por la definición de adición y multiplicación sobre $\mathbb{N}$, las operaciones $+$ y $\cdot$ son funciones $\mathbb{N} \times \mathbb{N} \to \mathbb{N}$, es decir, $\mathbb{N}$ es cerrado bajo ambas operaciones por construcción. Formalmente, se puede probar por inducción sobre $n$:
+
+\textit{Cerradura de la suma:} Sea $S = \{n \in \mathbb{N} \mid m + n \in \mathbb{N} \text{ para todo } m \in \mathbb{N}\}$.
+\begin{enumerate}
+  \item $0 \in S$: $m + 0 = m \in \mathbb{N}$.
+  \item Si $n \in S$, entonces $m + n \in \mathbb{N}$, luego $m + n^+ = (m+n)^+ \in \mathbb{N}$ (el sucesor de un natural es natural por A-2).
+\end{enumerate}
+Por A-5, $S = \mathbb{N}$. La prueba para el producto es análoga.
+\end{solucion}
+
+\begin{ejercicio}
+Probar que si $n, m \in \mathbb{N}$ son tales que $mn = 0$ entonces $m = 0$ o $n = 0$.
+\end{ejercicio}
+\begin{solucion}
+Supongamos que $m \neq 0$ y $n \neq 0$. Por el Ejercicio 1, existen $p, q \in \mathbb{N}$ con $m = p^+$ y $n = q^+$. Entonces
+\[
+  mn = p^+ \cdot q^+ = p^+ \cdot q + p^+.
+\]
+Sea $r = p^+ \cdot q + p^+ \in \mathbb{N}$. Tenemos $r = (p^+ \cdot q + p)^+$ por definición, luego $r \neq 0$ (axioma A-3). Esto contradice $mn = 0$. Por lo tanto $m = 0$ o $n = 0$.
+\end{solucion}
+
+\begin{ejercicio}
+Demostrar los Lemas 1.10 y 1.11 y el Teorema 1.9.
+\end{ejercicio}
+
+\textbf{Lema 1.10.} Para todo $m \in \mathbb{N}$, $0 \cdot m = 0$.
+\begin{solucion}
+Sea $S = \{m \in \mathbb{N} \mid 0 \cdot m = 0\}$.
+\begin{enumerate}
+  \item $0 \in S$: $0 \cdot 0 = 0$ por definición de multiplicación.
+  \item Supongamos $m \in S$. Entonces $0 \cdot m^+ = 0 \cdot m + 0 = 0 + 0 = 0$. Luego $m^+ \in S$.
+\end{enumerate}
+Por A-5, $S = \mathbb{N}$.
+\end{solucion}
+
+\textbf{Lema 1.11.} Para todo $m, n \in \mathbb{N}$, $m^+ \cdot n = mn + n$.
+\begin{solucion}
+Sea $S = \{n \in \mathbb{N} \mid m^+ \cdot n = mn + n \text{ para todo } m \in \mathbb{N}\}$.
+\begin{enumerate}
+  \item $0 \in S$: $m^+ \cdot 0 = 0 = m \cdot 0 + 0$.
+  \item Supongamos $n \in S$. Entonces
+  \begin{align*}
+    m^+ \cdot n^+ &= m^+ \cdot n + m^+ \\
+                  &= (mn + n) + m^+ \quad (\text{hip. inducción}) \\
+                  &= mn + (n + m^+) \\
+                  &= mn + (m^+ + n) \\
+                  &= mn + m + n^+ \quad (\text{Lema 1.4}) \\
+                  &= (mn + m) + n^+  \\
+                  &= m \cdot n^+ + n^+. \quad (\text{def. multiplicación})
+  \end{align*}
+  Luego $n^+ \in S$.
+\end{enumerate}
+Por A-5, $S = \mathbb{N}$.
+\end{solucion}
+
+\textbf{Teorema 1.9.} La multiplicación de números naturales es conmutativa: $mn = nm$.
+\begin{solucion}
+Sea $S = \{n \in \mathbb{N} \mid mn = nm \text{ para todo } m \in \mathbb{N}\}$.
+\begin{enumerate}
+  \item $0 \in S$: $m \cdot 0 = 0 = 0 \cdot m$ (Lema 1.10).
+  \item Supongamos $n \in S$. Entonces para todo $m$:
+  \begin{align*}
+    m \cdot n^+ &= mn + m \\
+                &= nm + m \quad (\text{hip. inducción}) \\
+                &= m^+ \cdot n \quad (\text{Lema 1.11 con la variable renombrada}) \\
+                &= n^+ \cdot m. \quad (\text{Lema 1.11})
+  \end{align*}
+  Luego $n^+ \in S$.
+\end{enumerate}
+Por A-5, $S = \mathbb{N}$.
+\end{solucion}
+
+%============================================================
+\section{Ejercicios 1.2 (Página 9) — Orden entre Números Naturales}
+%============================================================
+
+Demostrar cada una de las siguientes afirmaciones:
+
+\begin{ejercicio}
+Si $n \in \mathbb{N}$ y $n \neq 0$ entonces $n \geq 1$.
+\end{ejercicio}
+\begin{solucion}
+Como $n \neq 0$, por el Ejercicio 1.1.1 existe $m \in \mathbb{N}$ tal que $n = m^+$. Sea $1 = 0^+$. Entonces
+\[
+  n = m^+ = m + 0^+ = m + 1,
+\]
+es decir, $n = 1 + m$ con $m \in \mathbb{N}$, lo que significa $1 \leq n$, i.e., $n \geq 1$.
+\end{solucion}
+
+\begin{ejercicio}
+Para todo $n \in \mathbb{N}$, $n < n^+$.
+\end{ejercicio}
+\begin{solucion}
+Por la definición de orden, $n < n^+$ si existe $p \in \mathbb{N}$ con $p \neq 0$ tal que $n^+ = n + p^+$... Equivalentemente, $n < n^+$ ssi $n^+ = n + 0^+$ (tomando $p = 0$). En efecto, $n + 0^+ = (n+0)^+ = n^+$. Luego $n < n^+$.
+\end{solucion}
+
+\begin{ejercicio}
+Si $m, n, r \in \mathbb{N}$ con $m < n$ y $n < r$ entonces $m < r$.
+\end{ejercicio}
+\begin{solucion}
+Existen $p, q \in \mathbb{N}$ no nulos tales que $n = m + p$ y $r = n + q$. Entonces
+\[
+  r = (m + p) + q = m + (p + q).
+\]
+Como $p \neq 0$, $p + q \neq 0$, luego $m < r$.
+\end{solucion}
+
+\begin{ejercicio}
+Si $m < n$ entonces para todo $p \in \mathbb{N}$, $m + p < n + p$.
+\end{ejercicio}
+\begin{solucion}
+Como $m < n$, existe $k \in \mathbb{N}$, $k \neq 0$, tal que $n = m + k$. Entonces
+\[
+  n + p = (m + k) + p = m + (k + p) = (m + p) + k.
+\]
+Como $k \neq 0$, se tiene $m + p < n + p$.
+\end{solucion}
+
+\begin{ejercicio}
+Si $m < n$ entonces para todo $p \neq 0$, $mp < np$.
+\end{ejercicio}
+\begin{solucion}
+Como $m < n$, existe $k \neq 0$ tal que $n = m + k$. Entonces
+\[
+  np = (m + k)p = mp + kp.
+\]
+Como $p \neq 0$ y $k \neq 0$, el Ejercicio 5 de 1.1 implica $kp \neq 0$, luego $mp < np$.
+\end{solucion}
+
+\begin{ejercicio}
+Si $m, n \in \mathbb{N}$ son tales que $m < n$ entonces $m^+ \leq n$.
+\end{ejercicio}
+\begin{solucion}
+Como $m < n$, $n = m + k$ para algún $k \neq 0$. Por el Ejercicio 1.1.1, $k = j^+$ para algún $j \in \mathbb{N}$. Entonces
+\[
+  n = m + j^+ = (m + j)^+ = (m^+ + j).
+\]
+(usando Lema 1.4: $m + j^+ = (m+j)^+$ y $m^+ + j = (m+j)^+$). Luego $n = m^+ + j$ con $j \in \mathbb{N}$, es decir, $m^+ \leq n$.
+\end{solucion}
+
+\begin{ejercicio}
+Si $m, n, k \in \mathbb{N}$ son tales que $m < n^+$ entonces $m \leq n$.
+\end{ejercicio}
+\begin{solucion}
+Como $m < n^+$, existe $k \neq 0$ con $n^+ = m + k$. Por el Ejercicio 1.1.1, $k = j^+$, así $n^+ = m + j^+= (m+j)^+$. Por el axioma A-4, $n = m + j$, luego $m \leq n$.
+\end{solucion}
+
+\begin{ejercicio}
+Si $m, n, k \in \mathbb{N}$ son tales que $mk = nk$ y $k \neq 0$ entonces $m = n$.
+\end{ejercicio}
+\begin{solucion}
+Por la ley de tricotomía (Teorema 1.13), exactamente una de las siguientes se cumple: $m < n$, $m = n$, $n < m$.
+
+Si $m < n$, por el Ejercicio 5 (con $p = k \neq 0$) se tiene $mk < nk$, contradiciendo $mk = nk$.
+
+Si $n < m$, análogamente $nk < mk$, contradicción.
+
+Por lo tanto $m = n$.
+\end{solucion}
+
+\begin{ejercicio}
+La relación $\leq$ definida sobre $\mathbb{N}$ es una relación de orden total.
+\end{ejercicio}
+\begin{solucion}
+Ya demostramos que $\leq$ es reflexiva, antisimétrica y transitiva (en el texto del libro), luego es un orden parcial. Para totalidad, dados $m, n \in \mathbb{N}$, por el Teorema 1.13 (tricotomía) se cumple exactamente una de: $m < n$, $m = n$, $n < m$. En los tres casos, $m \leq n$ o $n \leq m$. Por lo tanto $\leq$ es total.
+\end{solucion}
+
+%============================================================
+\section{Ejercicios 3.6 (Páginas 106--107) — Fórmula de Inversión de Möbius}
+%============================================================
+
+En esta sección $\mu$ denota la función de Möbius, $\tau$ el número de divisores, $\sigma$ la suma de divisores y $\Phi$ la función de Euler.
+
+\begin{ejercicio}
+Si $n$ es un entero positivo, probar que $\displaystyle\prod_{i=0}^{3} \mu(n+i) = 0$.
+\end{ejercicio}
+\begin{solucion}
+Entre cuatro enteros consecutivos $n, n+1, n+2, n+3$, al menos uno es divisible por 2 y otro es divisible por 4, o bien al menos dos son pares. En todo caso, entre cuatro enteros consecutivos siempre hay al menos uno divisible por $p^2$ para algún primo $p$ (en particular, cada cuatro números hay uno divisible por 4). Así, para ese índice $i$, $\mu(n+i) = 0$, y el producto completo es 0.
+
+Más precisamente: entre $n, n+1, n+2, n+3$ hay al menos dos números pares. Sea $n + j$ el mayor de los pares; como el siguiente par consecutivo difiere en 2, uno de los dos pares $\{n+j_1, n+j_2\}$ satisface $4 \mid (n + j_k)$, pues cada dos números pares consecutivos, uno es divisible por 4. Luego $\mu(n + j_k) = 0$.
+\end{solucion}
+
+\begin{ejercicio}
+Si $n = \displaystyle\prod_{i=1}^k p_i^{n_i}$ es la representación canónica de $n$, probar que
+\[
+\sum_{d \mid n} \mu(d)\,\tau(d) = (-1)^k.
+\]
+\end{ejercicio}
+\begin{solucion}
+La función $f(n) = \mu(n)\tau(n)$ es multiplicativa (producto de multiplicativas). Por tanto $F(n) = \sum_{d|n} \mu(d)\tau(d)$ también es multiplicativa. Basta evaluar en potencias de primo:
+
+Para $p^a$ con $a \geq 1$:
+\[
+F(p^a) = \sum_{d \mid p^a} \mu(d)\tau(d) = \mu(1)\tau(1) + \mu(p)\tau(p) = 1 \cdot 1 + (-1) \cdot 2 = -1.
+\]
+(Para $d = p^j$ con $j \geq 2$, $\mu(p^j) = 0$.)
+
+Por multiplicatividad:
+\[
+F(n) = \prod_{i=1}^k F(p_i^{n_i}) = \prod_{i=1}^k (-1) = (-1)^k. \qquad \square
+\]
+\end{solucion}
+
+\begin{ejercicio}
+Hallar una fórmula para evaluar $\displaystyle\sum_{d \mid n} \mu(d)\,\sigma(d)$ en términos de la representación canónica de $n$.
+\end{ejercicio}
+\begin{solucion}
+Sea $G(n) = \sum_{d|n} \mu(d)\sigma(d)$. Como $\mu\sigma$ es multiplicativa, $G$ es multiplicativa. Para $p^a$:
+\[
+G(p^a) = \mu(1)\sigma(1) + \mu(p)\sigma(p) = 1 - (p+1) = -(p).
+\]
+
+Por multiplicatividad, con $n = \prod_{i=1}^k p_i^{n_i}$:
+\[
+G(n) = \prod_{i=1}^k (-p_i) = (-1)^k \prod_{i=1}^k p_i. \qquad \square
+\]
+\end{solucion}
+
+\begin{ejercicio}
+Si $f(n) = \displaystyle\sum_{d \mid n} \mu(d)\,\Phi(d)$, hallar una fórmula para $f(n)$ en términos de la representación canónica de $n$.
+\end{ejercicio}
+\begin{solucion}
+$f$ es multiplicativa. Para $p^a$:
+\[
+f(p^a) = \mu(1)\Phi(1) + \mu(p)\Phi(p) = 1 \cdot 1 + (-1)(p-1) = 1 - p + 1 = 2 - p.
+\]
+
+Con $n = \prod_{i=1}^k p_i^{n_i}$:
+\[
+f(n) = \prod_{i=1}^k (2 - p_i). \qquad \square
+\]
+\end{solucion}
+
+\begin{ejercicio}
+Probar que para todo entero positivo $n$:
+\[
+\frac{n}{\Phi(n)} = \sum_{d \mid n} \frac{\mu^2(d)}{\Phi(d)}.
+\]
+\end{ejercicio}
+\begin{solucion}
+Sea $h(n) = \sum_{d|n} \frac{\mu^2(d)}{\Phi(d)}$. Como $\frac{\mu^2}{\Phi}$ es multiplicativa, $h$ es multiplicativa.
+
+Para $p^a$:
+\[
+h(p^a) = \frac{\mu^2(1)}{\Phi(1)} + \frac{\mu^2(p)}{\Phi(p)} = 1 + \frac{1}{p-1} = \frac{p}{p-1}.
+\]
+
+Por otro lado, $\frac{p^a}{\Phi(p^a)} = \frac{p^a}{p^a - p^{a-1}} = \frac{p}{p-1}$.
+
+Por multiplicatividad de ambos lados:
+\[
+h(n) = \prod_{i=1}^k \frac{p_i}{p_i-1} = \prod_{i=1}^k \frac{p_i^{n_i}}{\Phi(p_i^{n_i})} = \frac{n}{\Phi(n)}. \qquad \square
+\]
+\end{solucion}
+
+\begin{ejercicio}
+Si $n = \displaystyle\prod_{i=1}^k p_i^{n_i}$, probar que $\displaystyle\sum_{d \mid n} |\mu(d)| = 2^k$.
+\end{ejercicio}
+\begin{solucion}
+$|\mu|$ es multiplicativa. Para $p^a$: $\sum_{d|p^a} |\mu(d)| = |\mu(1)| + |\mu(p)| = 1 + 1 = 2$.
+
+Por multiplicatividad:
+\[
+\sum_{d|n} |\mu(d)| = \prod_{i=1}^k 2 = 2^k. \qquad \square
+\]
+\end{solucion}
+
+\begin{ejercicio}
+Si $f$ es una función multiplicativa y $n = \displaystyle\prod_{i=1}^k p_i^{n_i}$, probar que
+\[
+\sum_{d \mid n} \mu(d)\,f(d) = \prod_{i=1}^k \bigl[1 - f(p_i)\bigr].
+\]
+\end{ejercicio}
+\begin{solucion}
+La función $g = \mu \cdot f$ es multiplicativa. Por tanto $\sum_{d|n} g(d)$ es multiplicativa en $n$. Para $p^a$:
+\[
+\sum_{d|p^a} \mu(d)f(d) = f(1) - f(p) = 1 - f(p).
+\]
+
+Por multiplicatividad:
+\[
+\sum_{d|n} \mu(d)f(d) = \prod_{i=1}^k (1 - f(p_i)). \qquad \square
+\]
+\end{solucion}
+
+\begin{ejercicio}
+Deducir una fórmula para calcular $\displaystyle\sum_{d \mid n} \frac{\mu(d)}{d}$.
+\end{ejercicio}
+\begin{solucion}
+Aplicar el Ejercicio 7 con $f(n) = \frac{1}{n}$ (que es multiplicativa):
+\[
+\sum_{d \mid n} \frac{\mu(d)}{d} = \prod_{i=1}^k \left(1 - \frac{1}{p_i}\right) = \frac{\Phi(n)}{n}. \qquad \square
+\]
+\end{solucion}
+
+\begin{ejercicio}
+Probar que para todo entero positivo $n$:
+\[
+\sum_{d \mid n} \mu(d)\,\tau(n/d) = 1.
+\]
+\end{ejercicio}
+\begin{solucion}
+Por la fórmula de convolución de Dirichlet, $\sum_{d|n} \mu(d)\tau(n/d) = (\mu * \tau)(n)$.
+
+Como $\tau = \mathbf{1} * \mathbf{1}$ (donde $\mathbf{1}$ es la función constante 1), tenemos:
+\[
+\mu * \tau = \mu * (\mathbf{1} * \mathbf{1}) = (\mu * \mathbf{1}) * \mathbf{1} = \varepsilon * \mathbf{1} = \mathbf{1}_{\{1\}},
+\]
+donde $\varepsilon(n) = [n=1]$ es la identidad bajo convolución, y $\varepsilon * \mathbf{1} = \mathbf{1}$... Más directamente:
+
+$(\mu * \tau)(n) = \sum_{d|n} \mu(d)\tau(n/d)$ es multiplicativa. Para $p^a$:
+\[
+\sum_{d|p^a} \mu(d)\tau(p^a/d) = \mu(1)\tau(p^a) + \mu(p)\tau(p^{a-1}) = (a+1) - a = 1.
+\]
+Por multiplicatividad, el resultado es $\prod_i 1 = 1$ para todo $n$.
+\end{solucion}
+
+\begin{ejercicio}
+Si para todo entero positivo $n$ se tiene que $n^2 = \displaystyle\sum_{d \mid n} g(d)$, hallar una fórmula para $g(n)$.
+\end{ejercicio}
+\begin{solucion}
+Por la fórmula de inversión de Möbius, si $n^2 = \sum_{d|n} g(d)$, entonces
+\[
+g(n) = \sum_{d|n} \mu(d) \cdot \left(\frac{n}{d}\right)^2 = n^2 \sum_{d|n} \frac{\mu(d)}{d^2}.
+\]
+
+La función $h(n) = \sum_{d|n} \frac{\mu(d)}{d^2}$ es multiplicativa. Para $p^a$:
+\[
+h(p^a) = 1 - \frac{1}{p^2}.
+\]
+
+Con $n = \prod_{i=1}^k p_i^{n_i}$:
+\[
+g(n) = n^2 \prod_{i=1}^k \left(1 - \frac{1}{p_i^2}\right) = \prod_{i=1}^k p_i^{2n_i}\left(1 - p_i^{-2}\right) = \prod_{i=1}^k p_i^{2n_i - 2}(p_i^2 - 1). \qquad \square
+\]
+\end{solucion}
+
+\begin{ejercicio}
+Si $\mathbf{1} = \displaystyle\sum_{d \mid n} f(d)$ (es decir, $1 = \sum_{d|n} f(d)$ para todo $n$), hallar $f(n)$.
+\end{ejercicio}
+\begin{solucion}
+Por la fórmula de inversión de Möbius: $f(n) = \sum_{d|n} \mu(d) \cdot 1 = \sum_{d|n} \mu(d)$.
+
+Se sabe que $\sum_{d|n} \mu(d) = \varepsilon(n) = [n = 1]$, es decir,
+\[
+f(n) = \begin{cases} 1 & \text{si } n = 1, \\ 0 & \text{si } n > 1. \end{cases} \qquad \square
+\]
+\end{solucion}
+
+\end{document}
